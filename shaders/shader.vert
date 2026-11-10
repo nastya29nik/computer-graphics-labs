@@ -3,6 +3,7 @@
 layout(location = 0) in vec3 in_position;
 layout(location = 1) in vec3 in_color;
 layout(location = 2) in vec3 in_normal;
+layout(location = 3) in vec2 in_uv;
 
 layout(std140, set = 0, binding = 0) uniform SceneUniforms {
     mat4 view_projection;
@@ -30,11 +31,13 @@ layout(std140, set = 1, binding = 0) uniform ModelUniforms {
 layout(location = 0) out vec3 out_frag_pos;
 layout(location = 1) out vec3 out_normal;
 layout(location = 2) out vec3 out_vertex_color;
+layout(location = 3) out vec2 out_uv;
 
 void main() {
     vec4 world_pos = model_data.model * vec4(in_position, 1.0);
     out_frag_pos = world_pos.xyz;
     out_normal = normalize(mat3(transpose(inverse(model_data.model))) * in_normal);
     out_vertex_color = in_color;
+    out_uv = in_uv;
     gl_Position = scene.view_projection * world_pos;
 }
